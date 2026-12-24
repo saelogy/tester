@@ -1245,19 +1245,17 @@ cursor: pointer;
 }
 
 .topbar-inner::after,
-.directory-header::after,
+directory-header::after,
 .dir-card::after {
-  content: "";
-  position: absolute;
-  inset: 4px;
-  z-index: 0;
-  pointer-events: none;
-  border: 1px dashed var(--border-dashed);
-  border-radius: 0 !important;
+  content: none !important;
+  display: none !important;
+  visibility: hidden !important;
+  border: none !important;
+  background: none !important;
 }
 
 .topbar-inner > *,
-.directory-header > *,
+directory-header > *,
 .dir-card > * {
   position: relative;
   z-index: 1;
