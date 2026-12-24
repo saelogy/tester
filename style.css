@@ -1595,9 +1595,7 @@ textarea#code-output {
   letter-spacing: 0.6px;
 }
 
-.sec-item .btn-del,
-.builder-box .btn-del,
-.tab-top-row .btn-del {
+.btn-del {
   min-width: 30px;
   min-height: 30px;
   border: 1px solid #c96b6b;
@@ -1611,9 +1609,7 @@ textarea#code-output {
   line-height: 1;
 }
 
-.sec-item .btn-del:hover,
-.builder-box .btn-del:hover,
-.tab-top-row .btn-del:hover {
+.btn-del:hover {
   border-style: dashed;
   background: #b85f5f;
   color: #fff;
