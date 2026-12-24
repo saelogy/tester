@@ -178,15 +178,6 @@ html, body {
   position: relative;
 }
 
-.topbar-inner::after {
-  content: "";
-  position: absolute;
-  inset: 4px;
-  border: 1px dashed var(--border-dashed);
-  border-radius: 10px;
-  pointer-events: none;
-}
-
 .brand-group {
   display: flex;
   flex-direction: column;
