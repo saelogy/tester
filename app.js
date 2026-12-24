@@ -5,6 +5,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const searchInput = document.getElementById("search-input");
   const creatorFilter = document.getElementById("creator-filter");
   const tagFilter = document.getElementById("tag-filter");
+  const filterToggle = document.getElementById("filter-toggle");
+  const filterPanel = document.getElementById("filter-panel");
+  const tagMatchMode = document.getElementById("tag-match-mode");
   const backBtn = document.getElementById("back-btn");
   const themeBtn = document.getElementById("theme-btn");
 
@@ -28,34 +31,55 @@ document.addEventListener("DOMContentLoaded", () => {
   let currentGallery = [];
   let currentGalleryIndex = 0;
 
-  // 1. POPULATE CREATOR & TAG DROPDOWNS
+  // 1. POPULATE CREATOR & TAG CHIPS
   const creators = [...new Set(CHARACTERS.map(c => c.creator))];
   creators.forEach(creator => {
-    const opt = document.createElement("option");
-    opt.value = creator;
-    opt.textContent = creator;
-    creatorFilter.appendChild(opt);
+    const chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = "filter-chip";
+    chip.textContent = creator;
+    chip.setAttribute("aria-pressed", "false");
+    chip.addEventListener("click", () => {
+      chip.classList.toggle("selected");
+      chip.setAttribute("aria-pressed", String(chip.classList.contains("selected")));
+      updateFilter();
+    });
+    creatorFilter.appendChild(chip);
   });
 
   const allTags = [...new Set(CHARACTERS.flatMap(c => c.tags || []))].sort();
   allTags.forEach(tag => {
-    const opt = document.createElement("option");
-    opt.value = tag;
-    opt.textContent = `#${tag}`;
-    tagFilter.appendChild(opt);
+    const chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = "filter-chip";
+    chip.textContent = `#${tag}`;
+    chip.setAttribute("aria-pressed", "false");
+    chip.addEventListener("click", () => {
+      chip.classList.toggle("selected");
+      chip.setAttribute("aria-pressed", String(chip.classList.contains("selected")));
+      updateFilter();
+    });
+    tagFilter.appendChild(chip);
   });
 
   // 2. RENDER & FILTER DIRECTORY CARDS
   function renderDirectory() {
     const query = searchInput.value.toLowerCase().trim();
-    const selectedCreator = creatorFilter.value;
-    const selectedTag = tagFilter.value;
+    const selectedCreators = [...creatorFilter.querySelectorAll(".filter-chip.selected")]
+      .map(chip => chip.textContent);
+    const selectedTags = [...tagFilter.querySelectorAll(".filter-chip.selected")]
+      .map(chip => chip.textContent.replace(/^#/, ""));
 
     characterGrid.innerHTML = "";
 
     const filtered = CHARACTERS.filter(char => {
-      const matchesCreator = selectedCreator === "all" || char.creator === selectedCreator;
-      const matchesTag = selectedTag === "all" || (char.tags || []).includes(selectedTag);
+      const matchesCreator = selectedCreators.length === 0 || selectedCreators.includes(char.creator);
+      const characterTags = char.tags || [];
+      const matchesTag = selectedTags.length === 0 || (
+        tagMatchMode.value === "any"
+          ? selectedTags.some(tag => characterTags.includes(tag))
+          : selectedTags.every(tag => characterTags.includes(tag))
+      );
 
       const searchableText = [
         char.name,
@@ -97,9 +121,19 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  function updateFilter() {
+    renderDirectory();
+  }
+
+  filterToggle.addEventListener("click", () => {
+    const opening = filterPanel.classList.contains("hidden");
+    filterPanel.classList.toggle("hidden");
+    filterToggle.setAttribute("aria-expanded", String(opening));
+    filterToggle.classList.toggle("open", opening);
+  });
+
   searchInput.addEventListener("input", renderDirectory);
-  creatorFilter.addEventListener("change", renderDirectory);
-  tagFilter.addEventListener("change", renderDirectory);
+  tagMatchMode.addEventListener("change", updateFilter);
 
   // 3. CONTENT WARNING CHECK & NAVIGATION
   function navigateToCharacter(charId) {
