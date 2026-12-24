@@ -83,7 +83,7 @@ select {
 .brand-sub,
 .char-title p,
 .dir-tagline,
-.directory-header p,
+directory-header p,
 .quote {
   font-family: Georgia, serif;
   font-style: italic;
@@ -531,18 +531,9 @@ select, .btn-small, .btn-back {
   }
 
   .topbar-inner,
-  .directory-header {
-    box-shadow:
-      0 0 0 2px var(--bg-card),
-      0 0 0 3px var(--border-dashed),
-      0 0 0 5px var(--bg-card),
-      0 0 0 6px var(--border-dashed),
-      var(--shadow);
-  }
-
-  .topbar-inner::before,
-  .directory-header::before {
-    inset: -8px;
+  .directory-header,
+  .dir-card {
+    border-width: 5px;
   }
 }
 
@@ -568,26 +559,43 @@ select, .btn-small, .btn-back {
   border-color: var(--char-accent, var(--accent));
 }
 
+.dir-card > .dir-cw-badge {
+  position: absolute !important;
+  top: 16px;
+  right: 16px;
+  z-index: 10;
+  margin: 0;
+}
+
 .dir-cw-badge {
   position: absolute;
-  top: 10px;
-  right: 10px;
-  background: var(--danger);
+  top: 9px;
+  right: 9px;
+  z-index: 5;
+  min-height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  border: 1px solid #c96b6b;
+  border-radius: 0;
+  background: #c96b6b;
   color: #fff;
-  font-size: 0.7rem;
-  font-weight: 700;
-  padding: 2px 9px;
-  border-radius: 12px;
-  z-index: 2;
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  line-height: 1;
+  padding: 4px 7px;
+  box-shadow: 2px 2px 0 rgba(89, 74, 66, 0.16);
 }
 
 .dir-thumb {
-  width: 100%;
+  width: calc(100% - 10px);
   aspect-ratio: 1 / 1;
+  margin: 5px 5px 0;
   object-fit: cover;
   background: var(--bg-card-alt);
   display: block;
-  border-bottom: 1px dashed var(--border);
+  border: 1px solid var(--border);
 }
 
 .dir-info {
@@ -1221,7 +1229,8 @@ cursor: pointer;
 
 /* ================= TUMBLR BORDER IMAGE FRAME ================= */
 .topbar-inner,
-.directory-header {
+.directory-header,
+.dir-card {
   position: relative;
   overflow: visible;
   border: 7px solid transparent;
@@ -1237,7 +1246,8 @@ cursor: pointer;
 }
 
 .topbar-inner::after,
-.directory-header::after {
+.directory-header::after,
+.dir-card::after {
   content: "";
   position: absolute;
   inset: 4px;
@@ -1248,14 +1258,16 @@ cursor: pointer;
 }
 
 .topbar-inner > *,
-.directory-header > * {
+.directory-header > *,
+.dir-card > * {
   position: relative;
   z-index: 1;
 }
 
 @media (max-width: 680px) {
   .topbar-inner,
-  .directory-header {
+  .directory-header,
+  .dir-card {
     border-width: 5px;
   }
 }
@@ -1346,4 +1358,59 @@ label,
 .gen-layout code,
 textarea#code-output {
   font-size: 8px;
+}
+
+/* Character-themed profile spoilers */
+.profile-view .spoiler-shield,
+#profile-view .spoiler-shield {
+  border: 1px dashed var(--accent);
+}
+
+.profile-view .spoiler-reveal-btn,
+#profile-view .spoiler-reveal-btn {
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  color: var(--bg-card);
+}
+
+.profile-view .spoiler-reveal-btn:hover,
+#profile-view .spoiler-reveal-btn:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-style: dashed;
+}
+
+.profile-view .inline-spoiler,
+#profile-view .inline-spoiler {
+  background: var(--accent);
+  color: transparent;
+}
+
+.profile-view .inline-spoiler.revealed,
+#profile-view .inline-spoiler.revealed {
+  background: var(--accent-soft);
+  color: var(--text-main);
+}
+
+.content-warning {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: red;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.content-warning svg {
+  width: 18px;
+  height: 18px;
+  fill: white;
+  flex-shrink: 0;
 }

@@ -3,7 +3,7 @@ const CHARACTERS = [
     id: "solveir",
     name: "Solveir",
     creator: "Creator A",
-    accentColor: "#7c68ee",
+    accentColor: "#DEB0C4",
     avatar: "https://placehold.co/400x400/252832/7c68ee?text=Solveir",
     tagline: "Rising star of the order—until the mask came off.",
     quote: "Even glass wings cast a shadow when the light hits right.",
