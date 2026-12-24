@@ -596,7 +596,7 @@ select, .btn-small, .btn-back {
 
 .dir-info h3 {
   font-family: var(--font-display);
-  font-size: 1.35rem;
+  font-size: 18px;
   font-weight: 400;
   color: var(--char-accent, var(--accent));
   line-height: 1.2;
