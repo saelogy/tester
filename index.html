@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Character Archive</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand" id="home-link">✦ OC Archive</a>
+      <div class="topbar-controls">
+        <a href="generator.html" class="btn-small btn-accent">+ Add Character</a>
+        <button id="theme-btn" class="btn-small">☀ / ☾</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="directory-view" class="directory-container">
+    <div class="directory-header">
+      <h1>Character Directory</h1>
+      <p>Select a character to view their lore, custom tabs, and theme music.</p>
+    </div>
+
+    <div class="filter-bar">
+      <input type="text" id="search-input" placeholder="Search by name, alias, or keyword..." aria-label="Search characters">
+      <select id="creator-filter" aria-label="Filter by Creator">
+        <option value="all">All Creators</option>
+      </select>
+      <select id="tag-filter" aria-label="Filter by Tag">
+        <option value="all">All Tags</option>
+      </select>
+    </div>
+
+    <div id="character-grid" class="character-grid"></div>
+  </main>
+
+  <div id="profile-view" class="container hidden">
+    <aside>
+      <button id="back-btn" class="btn-back">← Back to Directory</button>
+
+      <div class="card">
+        <div class="avatar-box">
+          <img id="char-avatar" src="" alt="Character Avatar">
+        </div>
+        <div class="char-title">
+          <h1 id="char-name">Character Name</h1>
+          <span id="char-creator" class="creator-badge">by Creator</span>
+          <div id="char-tags" class="tag-list"></div>
+          <p id="char-quote">"Quote"</p>
+        </div>
+        <table class="info-table" id="char-meta-table"></table>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          Color Palette <span id="copy-notice">Click to copy</span>
+        </div>
+        <div class="card-body">
+          <div class="palette" id="char-palette"></div>
+        </div>
+      </div>
+    </aside>
+
+    <main>
+      <nav class="nav-tabs" id="profile-tabs"></nav>
+      <div id="profile-sections"></div>
+    </main>
+  </div>
+
+  <div id="cw-modal" class="cw-overlay hidden">
+    <div class="cw-box">
+      <div class="cw-icon">⚠</div>
+      <h2>Content Warning</h2>
+      <p id="cw-message">This character profile contains sensitive themes.</p>
+      <div id="cw-tags" class="cw-tags"></div>
+      <div class="cw-actions">
+        <button id="cw-cancel" class="btn-small">Return to Directory</button>
+        <button id="cw-proceed" class="btn-small btn-accent">I Understand, View Profile</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="lightbox" class="lightbox hidden">
+    <button id="lb-close" class="lb-close" aria-label="Close">&times;</button>
+    <button id="lb-prev" class="lb-nav lb-prev" aria-label="Previous">&#10094;</button>
+    <div class="lb-content">
+      <img id="lb-img" src="" alt="Full View">
+      <div class="lb-caption-box">
+        <p id="lb-caption"></p>
+        <span id="lb-credit"></span>
+      </div>
+    </div>
+    <button id="lb-next" class="lb-nav lb-next" aria-label="Next">&#10095;</button>
+  </div>
+
+  <div id="audio-widget" class="audio-widget hidden">
+    <audio id="bg-audio" loop></audio>
+    <button id="audio-toggle" class="audio-btn">▶</button>
+    <div class="audio-info">
+      <span class="audio-label">Theme Song</span>
+      <span id="audio-title" class="audio-title">Track Name</span>
+    </div>
+    <input type="range" id="audio-volume" min="0" max="1" step="0.05" value="0.35" aria-label="Volume">
+  </div>
+
+  <script src="characters.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

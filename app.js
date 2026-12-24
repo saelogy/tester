@@ -1,0 +1,385 @@
+document.addEventListener("DOMContentLoaded", () => {
+  const directoryView = document.getElementById("directory-view");
+  const profileView = document.getElementById("profile-view");
+  const characterGrid = document.getElementById("character-grid");
+  const searchInput = document.getElementById("search-input");
+  const creatorFilter = document.getElementById("creator-filter");
+  const tagFilter = document.getElementById("tag-filter");
+  const backBtn = document.getElementById("back-btn");
+  const themeBtn = document.getElementById("theme-btn");
+
+  const cwModal = document.getElementById("cw-modal");
+  const cwMessage = document.getElementById("cw-message");
+  const cwTags = document.getElementById("cw-tags");
+  const cwCancel = document.getElementById("cw-cancel");
+  const cwProceed = document.getElementById("cw-proceed");
+  const acknowledgedCWs = new Set();
+
+  const audioWidget = document.getElementById("audio-widget");
+  const bgAudio = document.getElementById("bg-audio");
+  const audioToggle = document.getElementById("audio-toggle");
+  const audioTitle = document.getElementById("audio-title");
+  const audioVolume = document.getElementById("audio-volume");
+
+  const lightbox = document.getElementById("lightbox");
+  const lbImg = document.getElementById("lb-img");
+  const lbCaption = document.getElementById("lb-caption");
+  const lbCredit = document.getElementById("lb-credit");
+  let currentGallery = [];
+  let currentGalleryIndex = 0;
+
+  // 1. POPULATE CREATOR & TAG DROPDOWNS
+  const creators = [...new Set(CHARACTERS.map(c => c.creator))];
+  creators.forEach(creator => {
+    const opt = document.createElement("option");
+    opt.value = creator;
+    opt.textContent = creator;
+    creatorFilter.appendChild(opt);
+  });
+
+  const allTags = [...new Set(CHARACTERS.flatMap(c => c.tags || []))].sort();
+  allTags.forEach(tag => {
+    const opt = document.createElement("option");
+    opt.value = tag;
+    opt.textContent = `#${tag}`;
+    tagFilter.appendChild(opt);
+  });
+
+  // 2. RENDER & FILTER DIRECTORY CARDS
+  function renderDirectory() {
+    const query = searchInput.value.toLowerCase().trim();
+    const selectedCreator = creatorFilter.value;
+    const selectedTag = tagFilter.value;
+
+    characterGrid.innerHTML = "";
+
+    const filtered = CHARACTERS.filter(char => {
+      const matchesCreator = selectedCreator === "all" || char.creator === selectedCreator;
+      const matchesTag = selectedTag === "all" || (char.tags || []).includes(selectedTag);
+
+      const searchableText = [
+        char.name,
+        char.creator,
+        char.tagline,
+        ...(char.tags || []),
+        ...Object.values(char.meta || {})
+      ].join(" ").toLowerCase();
+
+      const matchesSearch = !query || searchableText.includes(query);
+      return matchesCreator && matchesTag && matchesSearch;
+    });
+
+    if (filtered.length === 0) {
+      characterGrid.innerHTML = `<p style="color:var(--text-muted); grid-column:1/-1;">No characters match your search filters.</p>`;
+      return;
+    }
+
+    filtered.forEach(char => {
+      const card = document.createElement("div");
+      card.className = "dir-card";
+      card.style.setProperty("--char-accent", char.accentColor || "#7c68ee");
+
+      const tagsHTML = (char.tags || []).map(t => `<span class="tag-pill">#${t}</span>`).join("");
+      const cwBadge = char.contentWarning ? `<span class="dir-cw-badge">⚠ CW</span>` : "";
+
+      card.innerHTML = `
+        ${cwBadge}
+        <img class="dir-thumb" src="${char.avatar}" alt="${char.name}">
+        <div class="dir-info">
+          <h3>${char.name}</h3>
+          <span class="dir-creator">Created by ${char.creator}</span>
+          <p class="dir-tagline">${char.tagline || ""}</p>
+          <div class="tag-list">${tagsHTML}</div>
+        </div>
+      `;
+      card.addEventListener("click", () => navigateToCharacter(char.id));
+      characterGrid.appendChild(card);
+    });
+  }
+
+  searchInput.addEventListener("input", renderDirectory);
+  creatorFilter.addEventListener("change", renderDirectory);
+  tagFilter.addEventListener("change", renderDirectory);
+
+  // 3. CONTENT WARNING CHECK & NAVIGATION
+  function navigateToCharacter(charId) {
+    window.history.pushState({}, "", `?id=${charId}`);
+    requestCharacter(charId);
+  }
+
+  function requestCharacter(charId) {
+    const char = CHARACTERS.find(c => c.id === charId);
+    if (!char) return showDirectory();
+
+    if (char.contentWarning && !acknowledgedCWs.has(char.id)) {
+      cwMessage.textContent = char.contentWarning.message || "This profile contains sensitive content.";
+      cwTags.innerHTML = (char.contentWarning.warnings || [])
+        .map(w => `<span class="cw-tag">${w}</span>`).join("");
+
+      cwModal.classList.remove("hidden");
+
+      cwProceed.onclick = () => {
+        acknowledgedCWs.add(char.id);
+        cwModal.classList.add("hidden");
+        loadCharacter(char);
+      };
+
+      cwCancel.onclick = () => {
+        cwModal.classList.add("hidden");
+        window.history.pushState({}, "", "index.html");
+        showDirectory();
+      };
+      return;
+    }
+
+    loadCharacter(char);
+  }
+
+  // 4. LOAD SINGLE CHARACTER PROFILE
+  function loadCharacter(char) {
+    directoryView.classList.add("hidden");
+    profileView.classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    document.title = `${char.name} | OC Archive`;
+
+    document.documentElement.style.setProperty("--accent", char.accentColor || "#7c68ee");
+
+    document.getElementById("char-avatar").src = char.avatar;
+    document.getElementById("char-name").textContent = char.name;
+    document.getElementById("char-creator").textContent = `by ${char.creator}`;
+    document.getElementById("char-tags").innerHTML = (char.tags || [])
+      .map(t => `<span class="tag-pill">#${t}</span>`).join("");
+    document.getElementById("char-quote").textContent = char.quote ? `"${char.quote}"` : "";
+
+    const metaTable = document.getElementById("char-meta-table");
+    metaTable.innerHTML = "";
+    Object.entries(char.meta || {}).forEach(([key, val]) => {
+      metaTable.innerHTML += `<tr><td>${key}</td><td>${val}</td></tr>`;
+    });
+
+    const paletteEl = document.getElementById("char-palette");
+    paletteEl.innerHTML = "";
+    (char.palette || []).forEach(hex => {
+      const swatch = document.createElement("div");
+      swatch.className = "swatch";
+      swatch.style.background = hex;
+      swatch.title = hex;
+      swatch.addEventListener("click", () => {
+        navigator.clipboard.writeText(hex);
+        const notice = document.getElementById("copy-notice");
+        notice.textContent = `Copied ${hex}!`;
+        setTimeout(() => (notice.textContent = "Click to copy"), 1500);
+      });
+      paletteEl.appendChild(swatch);
+    });
+
+    renderTabsAndSections(char.tabs || []);
+    setupAudio(char.audio);
+  }
+
+  // 5. BUILD DYNAMIC TABS, SPOILERS & CLICKABLE RELATIONSHIPS
+  function renderTabsAndSections(tabs) {
+    const tabsNav = document.getElementById("profile-tabs");
+    const sectionsContainer = document.getElementById("profile-sections");
+    tabsNav.innerHTML = "";
+    sectionsContainer.innerHTML = "";
+
+    tabs.forEach((tab, index) => {
+      const btn = document.createElement("button");
+      btn.className = `tab-btn ${index === 0 ? "active" : ""}`;
+      btn.textContent = tab.tabTitle;
+
+      const panel = document.createElement("section");
+      panel.className = `tab-content ${index === 0 ? "active" : ""}`;
+
+      (tab.sections || []).forEach(sec => {
+        panel.appendChild(buildSectionCard(sec));
+      });
+
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-content").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        panel.classList.add("active");
+      });
+
+      tabsNav.appendChild(btn);
+      sectionsContainer.appendChild(panel);
+    });
+  }
+
+  function buildSectionCard(sec) {
+    const card = document.createElement("div");
+    card.className = "card";
+    const header = `<div class="card-header">${sec.heading}</div>`;
+    const body = document.createElement("div");
+    body.className = "card-body";
+
+    const contentWrapper = document.createElement("div");
+
+    if (sec.type === "text") {
+      contentWrapper.innerHTML = `<p>${sec.content}</p>`;
+    } else if (sec.type === "list") {
+      const items = (sec.items || []).map(i => `<li>${i}</li>`).join("");
+      contentWrapper.innerHTML = `<ul style="padding-left:20px;">${items}</ul>`;
+    } else if (sec.type === "stats") {
+      contentWrapper.innerHTML = (sec.items || []).map(s => `
+        <div class="stat-row">
+          <div class="stat-label"><span>${s.label}</span><span>${s.value}%</span></div>
+          <div class="progress-bg"><div class="progress-fill" style="width:${s.value}%"></div></div>
+        </div>
+      `).join("");
+    } else if (sec.type === "relationships") {
+      (sec.items || []).forEach(r => {
+        const linkedChar = r.linkId ? CHARACTERS.find(c => c.id === r.linkId) : null;
+        const relCard = document.createElement("div");
+        relCard.className = `rel-card ${linkedChar ? "clickable" : ""}`;
+
+        relCard.innerHTML = `
+          <img class="rel-avatar" src="${r.avatar || (linkedChar && linkedChar.avatar) || ""}" alt="${r.name}">
+          <div>
+            <div class="rel-header">
+              <h4>${r.name}</h4>
+              <span class="rel-tag">${r.tag}</span>
+              ${linkedChar ? `<span class="rel-link-hint">↗ View Profile</span>` : ""}
+            </div>
+            <p style="font-size:0.9rem;">${r.description}</p>
+          </div>
+        `;
+
+        if (linkedChar) {
+          relCard.addEventListener("click", () => navigateToCharacter(linkedChar.id));
+        }
+        contentWrapper.appendChild(relCard);
+      });
+    } else if (sec.type === "gallery") {
+      const normalizedImages = (sec.images || []).map(img =>
+typeof img === "string" ? { src: img, credit: "", caption: "" } : img
+);
+const grid = document.createElement("div");
+grid.className = "gallery-grid";
+normalizedImages.forEach((imgObj, idx) => {
+const item = document.createElement("div");
+item.className = "gallery-item";
+item.innerHTML = `<img src="${imgObj.src}" alt="${imgObj.caption || "Gallery Art"}"> ${imgObj.credit ? `Art by ${imgObj.credit}` : ""}`;
+item.addEventListener("click", () => openLightbox(normalizedImages, idx));
+grid.appendChild(item);
+});
+contentWrapper.appendChild(grid);
+} else if (sec.type === "html") {
+contentWrapper.innerHTML = sec.content;
+}
+contentWrapper.querySelectorAll(".inline-spoiler").forEach(sp => {
+sp.title = "Click to reveal spoiler";
+sp.addEventListener("click", () => sp.classList.toggle("revealed"));
+});
+if (sec.spoiler) {
+contentWrapper.classList.add("hidden");
+const shield = document.createElement("div");
+shield.className = "spoiler-shield";
+shield.innerHTML = `
+Spoiler Warning: ${sec.spoiler}
+Reveal Content
+`;
+shield.querySelector("button").addEventListener("click", () => {
+shield.remove();
+contentWrapper.classList.remove("hidden");
+});
+body.appendChild(shield);
+}
+body.appendChild(contentWrapper);
+card.innerHTML = header;
+card.appendChild(body);
+return card;
+}
+// 6. LIGHTBOX CONTROLS
+function openLightbox(images, index) {
+currentGallery = images;
+currentGalleryIndex = index;
+updateLightbox();
+lightbox.classList.remove("hidden");
+}
+function updateLightbox() {
+const item = currentGallery[currentGalleryIndex];
+lbImg.src = item.src;
+lbCaption.textContent = item.caption || "";
+lbCredit.textContent = item.credit ? `Art by ${item.credit}` : "";
+}
+document.getElementById("lb-close").addEventListener("click", () => lightbox.classList.add("hidden"));
+lightbox.addEventListener("click", (e) => {
+if (e.target === lightbox) lightbox.classList.add("hidden");
+});
+document.getElementById("lb-prev").addEventListener("click", (e) => {
+e.stopPropagation();
+currentGalleryIndex = (currentGalleryIndex - 1 + currentGallery.length) % currentGallery.length;
+updateLightbox();
+});
+document.getElementById("lb-next").addEventListener("click", (e) => {
+e.stopPropagation();
+currentGalleryIndex = (currentGalleryIndex + 1) % currentGallery.length;
+updateLightbox();
+});
+document.addEventListener("keydown", (e) => {
+if (lightbox.classList.contains("hidden")) return;
+if (e.key === "Escape") lightbox.classList.add("hidden");
+if (e.key === "ArrowLeft") document.getElementById("lb-prev").click();
+if (e.key === "ArrowRight") document.getElementById("lb-next").click();
+});
+// 7. AUTOMATIC PAGE AUDIO HANDLER
+function setupAudio(audioData) {
+if (!audioData || !audioData.src) {
+bgAudio.pause();
+audioWidget.classList.add("hidden");
+return;
+}
+audioWidget.classList.remove("hidden");
+audioTitle.textContent = audioData.title || "Character Theme";
+bgAudio.src = audioData.src;
+bgAudio.volume = parseFloat(audioVolume.value);
+const playPromise = bgAudio.play();
+if (playPromise !== undefined) {
+playPromise.then(() => {
+audioToggle.textContent = "❚❚";
+}).catch(() => {
+audioToggle.textContent = "▶";
+const unlockAudio = () => {
+bgAudio.play().then(() => (audioToggle.textContent = "❚❚"));
+document.removeEventListener("click", unlockAudio);
+};
+document.addEventListener("click", unlockAudio, { once: true });
+});
+}
+}
+audioToggle.addEventListener("click", (e) => {
+e.stopPropagation();
+if (bgAudio.paused) {
+bgAudio.play();
+audioToggle.textContent = "❚❚";
+} else {
+bgAudio.pause();
+audioToggle.textContent = "▶";
+}
+});
+audioVolume.addEventListener("input", (e) => (bgAudio.volume = parseFloat(e.target.value)));
+// 8. NAVIGATION & THEME
+function showDirectory() {
+bgAudio.pause();
+audioWidget.classList.add("hidden");
+profileView.classList.add("hidden");
+directoryView.classList.remove("hidden");
+document.title = "Character Archive";
+document.documentElement.style.setProperty("--accent", "#7c68ee");
+}
+backBtn.addEventListener("click", () => {
+window.history.pushState({}, "", "index.html");
+showDirectory();
+});
+themeBtn.addEventListener("click", () => document.body.classList.toggle("light-mode"));
+function handleRoute() {
+const id = new URLSearchParams(window.location.search).get("id");
+id ? requestCharacter(id) : showDirectory();
+}
+window.addEventListener("popstate", handleRoute);
+renderDirectory();
+handleRoute();
+});
