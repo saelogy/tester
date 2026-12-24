@@ -1194,33 +1194,71 @@ flex-wrap: wrap;
 }
 .builder-box {
 background: var(--bg-card-alt);
-border: 1px dashed var(--border-dashed);
+border: 1px solid var(--border);
 border-radius: 10px;
 padding: 12px;
 margin-bottom: 12px;
 }
 .sec-item {
-background: var(--bg-card);
-border: 1px solid var(--border);
-border-radius: 10px;
-padding: 10px;
-margin-top: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 0;
+  border-image: none;
+  box-shadow: none;
+  padding: 10px;
 }
-.badge-type {
-background: var(--accent);
-color: #fffdf9;
-font-size: 0.7rem;
-padding: 3px 8px;
-border-radius: 10px;
-font-weight: 700;
+
+.sec-item .sec-heading,
+.sec-item .sec-spoiler {
+  min-width: 0;
 }
-.btn-del {
-background: var(--danger);
-color: #fff;
-border: none;
-border-radius: 12px;
-padding: 5px 10px;
-cursor: pointer;
+
+.sec-item .sec-body {
+  width: 100%;
+  display: block;
+  margin-top: 8px;
+  resize: vertical;
+}
+
+.tab-drag-handle,
+.section-drag-handle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  min-height: 28px;
+  flex: 0 0 24px;
+  color: var(--text-muted);
+  cursor: grab;
+  user-select: none;
+  letter-spacing: -2px;
+}
+
+.dragging {
+  opacity: 0.55;
+}
+
+.tab-top-row,
+.sec-item .inline-row {
+  width: 100%;
+  align-items: center;
+}
+
+.section-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border-dashed);
+}
+
+.section-action-row .btn-small {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 0;
+  background: var(--bg-card);
+  color: var(--text-main);
 }
 
 /* ================= TUMBLR BORDER IMAGE FRAME ================= */
@@ -1229,9 +1267,7 @@ cursor: pointer;
 .dir-card,
 .card,
 .cw-box,
-.spoiler-shield,
-.builder-box,
-.sec-item {
+.spoiler-shield {
   border-width: 5px;
   border-image: url("https://itinerae.shop/borders/borderi2.png") 7 / 7px / 0 round;
   border-radius: 0 !important;
@@ -1539,5 +1575,64 @@ textarea#code-output {
     left: 0;
     right: auto;
     width: min(360px, calc(100vw - 44px));
+  }
+}
+
+/* ================= GENERATOR SECTION BUTTONS ================= */
+.sec-item .badge-type,
+.builder-box .badge-type {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid #7d9b76;
+  border-radius: 0;
+  background: #7d9b76;
+  color: #fffef9;
+  padding: 4px 9px;
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+}
+
+.sec-item .btn-del,
+.builder-box .btn-del,
+.tab-top-row .btn-del {
+  min-width: 30px;
+  min-height: 30px;
+  border: 1px solid #c96b6b;
+  border-radius: 0;
+  background: #c96b6b;
+  color: #fff;
+  padding: 3px 8px;
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.sec-item .btn-del:hover,
+.builder-box .btn-del:hover,
+.tab-top-row .btn-del:hover {
+  border-style: dashed;
+  background: #b85f5f;
+  color: #fff;
+}
+
+/* Use the same lace border treatment as card elements */
+#tabs-builder .builder-box,
+#tabs-builder .sec-item {
+  border: 5px solid transparent;
+  border-width: 5px;
+  border-image: url("https://itinerae.shop/borders/borderi2.png") 7 / 7px / 0 round;
+  border-radius: 0 !important;
+  background-clip: padding-box;
+  box-shadow: var(--shadow);
+}
+
+@media (max-width: 680px) {
+  #tabs-builder .builder-box,
+  #tabs-builder .sec-item {
+    border-width: 5px;
   }
 }

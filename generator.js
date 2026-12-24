@@ -93,6 +93,8 @@ document.addEventListener("DOMContentLoaded", () => {
     sec.append(topRow, bodyArea);
     secList.appendChild(sec);
     generateCode();
+
+    setupSectionDrag(sec, secList);
   }
 
   function addTabBuilder(title = "Overview") {
@@ -100,7 +102,7 @@ document.addEventListener("DOMContentLoaded", () => {
     tabBox.className = "builder-box";
 
     const topRow = document.createElement("div");
-    topRow.className = "inline-row";
+    topRow.className = "inline-row tab-top-row";
     topRow.style.marginBottom = "10px";
 
     const titleInput = document.createElement("input");
@@ -114,11 +116,14 @@ document.addEventListener("DOMContentLoaded", () => {
     const secList = document.createElement("div");
     secList.className = "sec-list";
 
+    const actionRow = document.createElement("div");
+    actionRow.className = "section-action-row";
+
     const sectionTypes = [
       { type: "text", label: "+ Text" },
       { type: "list", label: "+ List" },
       { type: "stats", label: "+ Stats" },
-      { type: "relationships", label: "+ Links" },
+      { type: "relationships", label: "+ Bonds" },
       { type: "gallery", label: "+ Gallery" }
     ];
 
@@ -130,7 +135,7 @@ document.addEventListener("DOMContentLoaded", () => {
       btn.className = "btn-small";
       btn.textContent = st.label;
       btn.addEventListener("click", () => addSectionBuilder(secList, st.type));
-      topRow.appendChild(btn);
+      actionRow.appendChild(btn);
     });
 
     const delTabBtn = document.createElement("button");
@@ -143,8 +148,9 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     topRow.appendChild(delTabBtn);
-    tabBox.append(topRow, secList);
+    tabBox.append(topRow, secList, actionRow);
     tabsContainer.appendChild(tabBox);
+    setupTabDrag(tabBox);
     return secList;
   }
 
@@ -244,6 +250,94 @@ document.addEventListener("DOMContentLoaded", () => {
     btn.textContent = "Copied!";
     setTimeout(() => (btn.textContent = "Copy Code"), 1500);
   });
+
+  let draggedSection = null;
+  let draggedTab = null;
+
+  function getDragAfterElement(container, y) {
+    const elements = [...container.querySelectorAll(":scope > :not(.dragging)")];
+    return elements.reduce((closest, child) => {
+      const box = child.getBoundingClientRect();
+      const offset = y - box.top - box.height / 2;
+      if (offset < 0 && offset > closest.offset) return { offset, element: child };
+      return closest;
+    }, { offset: Number.NEGATIVE_INFINITY, element: null }).element;
+  }
+
+  function setupSectionDrag(sec, secList) {
+    const handle = document.createElement("span");
+    handle.className = "drag-handle section-drag-handle";
+    handle.textContent = "⋮⋮";
+    handle.title = "Drag to reorder section";
+    handle.draggable = true;
+
+    handle.addEventListener("dragstart", event => {
+      draggedSection = sec;
+      sec.classList.add("dragging");
+      event.dataTransfer.effectAllowed = "move";
+      event.dataTransfer.setData("text/plain", "section");
+    });
+
+    handle.addEventListener("dragend", () => {
+      sec.classList.remove("dragging");
+      draggedSection = null;
+      generateCode();
+    });
+
+    secList.addEventListener("dragover", event => {
+      if (!draggedSection) return;
+      event.preventDefault();
+      const afterElement = getDragAfterElement(secList, event.clientY);
+      if (afterElement) secList.insertBefore(draggedSection, afterElement);
+      else secList.appendChild(draggedSection);
+    });
+
+    secList.addEventListener("drop", event => {
+      if (!draggedSection) return;
+      event.preventDefault();
+      generateCode();
+    });
+
+    const sectionTopRow = sec.querySelector(".inline-row");
+    if (sectionTopRow) sectionTopRow.prepend(handle);
+  }
+
+  function setupTabDrag(tabBox) {
+    const handle = document.createElement("span");
+    handle.className = "drag-handle tab-drag-handle";
+    handle.textContent = "⋮⋮";
+    handle.title = "Drag to reorder tab";
+    handle.draggable = true;
+
+    handle.addEventListener("dragstart", event => {
+      draggedTab = tabBox;
+      tabBox.classList.add("dragging");
+      event.dataTransfer.effectAllowed = "move";
+      event.dataTransfer.setData("text/plain", "tab");
+    });
+
+    handle.addEventListener("dragend", () => {
+      tabBox.classList.remove("dragging");
+      draggedTab = null;
+      generateCode();
+    });
+
+    tabsContainer.addEventListener("dragover", event => {
+      if (!draggedTab) return;
+      event.preventDefault();
+      const afterElement = getDragAfterElement(tabsContainer, event.clientY);
+      if (afterElement) tabsContainer.insertBefore(draggedTab, afterElement);
+      else tabsContainer.appendChild(draggedTab);
+    });
+
+    tabsContainer.addEventListener("drop", event => {
+      if (!draggedTab) return;
+      event.preventDefault();
+      generateCode();
+    });
+
+    tabBox.querySelector(".tab-top-row").prepend(handle);
+  }
 
   // Initialize default starter rows
   addMetaRow("Full Name", "");
