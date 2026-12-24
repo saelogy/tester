@@ -1,4 +1,5 @@
 @import url('https://googleapis.com');
+@import url('https://fonts.googleapis.com/css2?family=Kosugi+Maru&display=swap');
 
 :root {
   --bg-body: #faf6f0;
@@ -37,6 +38,66 @@ body.dark-mode {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+}
+
+/* ================= TUMBLR-THEME TYPOGRAPHY ================= */
+:root {
+  --font-main: 'W95FA', Calibri, Tahoma, sans-serif;
+  --font-display: 'spirit', Georgia, serif;
+  --font-pixel: '04b', monospace;
+  --font-heading: 'Kosugi Maru', Calibri, Arial, sans-serif;
+}
+
+body,
+input[type="text"],
+textarea,
+select {
+  font-family: var(--font-main);
+  letter-spacing: 0.6px;
+}
+
+.brand {
+  font-family: var(--font-display);
+  letter-spacing: 1.5px;
+  font-style: normal;
+}
+
+.brand-sub,
+.char-title p,
+.dir-tagline,
+.directory-header p,
+.quote {
+  font-family: Georgia, serif;
+  font-style: italic;
+}
+
+.card-header,
+.directory-header h1,
+.char-title h1,
+.dir-info h1,
+.dir-info h3 {
+  font-family: var(--font-heading);
+  text-transform: lowercase;
+}
+
+.btn-small,
+.btn-back,
+.filter-toggle,
+.filter-chip,
+.tab-btn,
+.badge-type,
+.creator-badge,
+.tag-pill,
+.dir-creator {
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  letter-spacing: 0.8px;
+}
+
+.filter-rule,
+.filter-label,
+.info-table td:first-child {
+  font-family: var(--font-heading);
 }
 
 /* Custom Slim Scrollbar */
@@ -127,9 +188,76 @@ body {
 
 .topbar-controls {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
+}
+
+.topbar-controls .btn-small,
+.topbar-controls .btn-accent,
+.filter-toggle,
+.tab-btn,
+.filter-chip,
+.btn-back,
+.btn-del,
+.spoiler-reveal-btn,
+.badge-type,
+.cw-actions .btn-small,
+.audio-btn,
+.lb-nav {
+  border: 1px solid var(--border) !important;
+  border-radius: 0 !important;
+  background: var(--bg-card);
+  color: var(--text-main);
+  box-shadow: none;
+  font-family: var(--font-main);
+  text-decoration: none;
+}
+
+.topbar-controls .btn-small,
+.topbar-controls .btn-accent,
+.filter-toggle,
+.tab-btn,
+.filter-chip,
+.btn-back,
+.btn-del,
+.spoiler-reveal-btn,
+.cw-actions .btn-small {
+  min-height: 30px;
+  padding: 3px 9px 4px;
+  font-size: 0.83rem;
+  line-height: 1.25;
+}
+
+.topbar-controls .btn-small,
+.topbar-controls .btn-accent {
+  display: inline-flex;
   align-items: center;
-  z-index: 1;
+  justify-content: center;
+  background: var(--bg-card);
+  border-color: var(--border);
+  color: var(--text-main);
+  font-weight: 700;
+}
+
+.topbar-controls .btn-small:hover,
+.topbar-controls .btn-accent:hover,
+.filter-toggle:hover,
+.tab-btn:hover,
+.filter-chip:hover,
+.btn-back:hover,
+.btn-del:hover,
+.spoiler-reveal-btn:hover,
+.cw-actions .btn-small:hover {
+  border-style: dashed;
+  background: var(--bg-card-alt);
+  color: var(--text-main);
+  opacity: 1;
+}
+
+.topbar-controls .btn-accent {
+  background: var(--bg-card);
+  border-color: var(--border);
+  color: var(--text-main);
 }
 
 select, .btn-small, .btn-back, input[type="text"], textarea {
@@ -383,6 +511,21 @@ select, .btn-small, .btn-back {
 
   .filter-label {
     padding-top: 0;
+  }
+
+  .topbar-inner,
+  .directory-header {
+    box-shadow:
+      0 0 0 2px var(--bg-card),
+      0 0 0 3px var(--border-dashed),
+      0 0 0 5px var(--bg-card),
+      0 0 0 6px var(--border-dashed),
+      var(--shadow);
+  }
+
+  .topbar-inner::before,
+  .directory-header::before {
+    inset: -8px;
   }
 }
 
@@ -653,6 +796,7 @@ select, .btn-small, .btn-back {
 }
 
 .tab-btn.active {
+  border-style: solid;
   background: var(--accent);
   color: #fffdf9;
 }
@@ -1056,4 +1200,45 @@ border: none;
 border-radius: 12px;
 padding: 5px 10px;
 cursor: pointer;
+}
+
+/* ================= TUMBLR BORDER IMAGE FRAME ================= */
+.topbar-inner,
+.directory-header {
+  position: relative;
+  overflow: visible;
+  border: 7px solid transparent;
+  border-image: url("https://itinerae.shop/borders/borderi2.png") 7 / 7px / 0 round;
+  border-radius: 0 !important;
+  background-clip: padding-box;
+  box-shadow: var(--shadow);
+}
+
+.topbar-inner::before,
+.directory-header::before {
+  content: none;
+}
+
+.topbar-inner::after,
+.directory-header::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  z-index: 0;
+  pointer-events: none;
+  border: 1px dashed var(--border-dashed);
+  border-radius: 0 !important;
+}
+
+.topbar-inner > *,
+.directory-header > * {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 680px) {
+  .topbar-inner,
+  .directory-header {
+    border-width: 5px;
+  }
 }
