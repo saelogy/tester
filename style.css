@@ -108,7 +108,7 @@ directory-header p,
 .tag-pill,
 .dir-creator {
   font-family: var(--font-pixel);
-  font-size: 8px;
+  font-size: 12px;
   letter-spacing: 0.8px;
 }
 
@@ -582,7 +582,7 @@ select, .btn-small, .btn-back {
   background: #c96b6b;
   color: #fff;
   font-family: var(--font-pixel);
-  font-size: 8px;
+  font-size: 10px;
   line-height: 1;
   padding: 4px 7px;
   box-shadow: 2px 2px 0 rgba(89, 74, 66, 0.16);
@@ -1331,7 +1331,7 @@ container select,
 .card-header,
 .audio-widget,
 .audio-widget * {
-  font-size: 8px;
+  font-size: 10px;
 }
 
 .btn-small,
@@ -1345,7 +1345,7 @@ label,
 .badge-type,
 .lb-caption-box,
 .gallery-credit-tag {
-  font-size: 8px;
+  font-size: 12px;
 }
 
 .gen-layout h1,
@@ -1360,7 +1360,7 @@ label,
 .gen-layout label,
 .gen-layout code,
 textarea#code-output {
-  font-size: 8px;
+  font-size: 12px;
 }
 
 /* Character-themed profile spoilers */
