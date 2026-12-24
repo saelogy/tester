@@ -16,7 +16,7 @@
       </div>
       <div class="topbar-controls">
         <a href="index.html" class="btn-small">← back to archive</a>
-        <button id="theme-btn" class="btn-small" title="Toggle Cream / Espresso Theme">☀ / ☾</button>
+        <button id="theme-btn" class="btn-small" title="Switch to dark mode" aria-label="Switch to dark mode">☾</button>
       </div>
     </div>
   </header>
@@ -94,5 +94,27 @@
 
   <script src="generator.js"></script>
   <script src="app.js"></script>
+  <script>
+    const themeBtn = document.getElementById("theme-btn");
+
+    if (localStorage.getItem("theme-mode") === "dark") {
+      document.body.classList.add("dark-mode");
+    }
+
+    function updateGeneratorThemeIcon() {
+      const dark = document.body.classList.contains("dark-mode");
+      themeBtn.textContent = dark ? "☀" : "☾";
+      themeBtn.title = dark ? "Switch to light mode" : "Switch to dark mode";
+      themeBtn.setAttribute("aria-label", themeBtn.title);
+    }
+
+    updateGeneratorThemeIcon();
+    themeBtn.addEventListener("click", () => {
+      const nextDark = !document.body.classList.contains("dark-mode");
+      document.body.classList.toggle("dark-mode", nextDark);
+      localStorage.setItem("theme-mode", nextDark ? "dark" : "light");
+      updateGeneratorThemeIcon();
+    });
+  </script>
 </body>
 </html>

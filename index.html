@@ -12,51 +12,51 @@
     <div class="topbar-inner">
       <div class="brand-group">
         <a href="index.html" class="brand" id="home-link">elysium .☘ ݁˖</a>
-        <span class="brand-sub">As long as you remember us, this story will never vanish . . .</span>
+        <span class="brand-sub">as long as you remember us, this story will never vanish . . .</span>
       </div>
       <div class="topbar-controls">
         <a href="generator.html" class="btn-small btn-accent">+ add character</a>
-        <button id="theme-btn" class="btn-small" title="Toggle Cream / Espresso Theme">☀ / ☾</button>
-      </div>
-
-      <div id="header-directory-tools" class="header-directory-tools">
-        <button type="button" id="filter-toggle" class="filter-toggle" aria-expanded="false" aria-controls="filter-panel">
-          <span>search & filter</span><b aria-hidden="true">⌄</b>
-        </button>
-
-        <div id="filter-panel" class="filter-panel filter-menu hidden">
-          <input type="text" id="search-input" placeholder="Search characters" aria-label="Search characters">
-
-          <div class="filter-menu-actions">
-            <label class="select-all-label">
-              <input type="checkbox" id="select-all-filter-values">
-              <span>Select all</span>
-            </label>
-            <button type="button" id="clear-filters" class="filter-clear-btn">Clear</button>
-          </div>
-
-          <div class="filter-rule">
-            <span>Match</span>
-            <select id="tag-match-mode" aria-label="Match selected tags">
-              <option value="all">all tags</option>
-              <option value="any">any tag</option>
-            </select>
-          </div>
-
-          <div class="filter-section">
-            <span class="filter-label">writers</span>
-            <div id="creator-filter" class="filter-chips" role="group" aria-label="Filter by Creator"></div>
-          </div>
-          <div class="filter-section">
-            <span class="filter-label">tags</span>
-            <div id="tag-filter" class="filter-chips" role="group" aria-label="Filter by Tag"></div>
-          </div>
-        </div>
+        <button id="theme-btn" class="btn-small" title="Switch to dark mode" aria-label="Switch to dark mode">☾</button>
       </div>
     </div>
   </header>
 
   <main id="directory-view" class="directory-container">
+    <div id="header-directory-tools" class="header-directory-tools">
+      <button type="button" id="filter-toggle" class="filter-toggle" aria-expanded="false" aria-controls="filter-panel">
+        <span>search & filter</span><b aria-hidden="true">⌄</b>
+      </button>
+
+      <div id="filter-panel" class="filter-panel filter-menu hidden">
+        <input type="text" id="search-input" placeholder="Search characters" aria-label="Search characters">
+
+        <div class="filter-menu-actions">
+          <label class="select-all-label">
+            <input type="checkbox" id="select-all-filter-values">
+            <span>Select all</span>
+          </label>
+          <button type="button" id="clear-filters" class="filter-clear-btn">Clear</button>
+        </div>
+
+        <div class="filter-rule">
+          <span>Match</span>
+          <select id="tag-match-mode" aria-label="Match selected tags">
+            <option value="all">all tags</option>
+            <option value="any">any tag</option>
+          </select>
+        </div>
+
+        <div class="filter-section">
+          <span class="filter-label">writers</span>
+          <div id="creator-filter" class="filter-chips" role="group" aria-label="Filter by Creator"></div>
+        </div>
+        <div class="filter-section">
+          <span class="filter-label">tags</span>
+          <div id="tag-filter" class="filter-chips" role="group" aria-label="Filter by Tag"></div>
+        </div>
+      </div>
+    </div>
+
     <div id="character-grid" class="character-grid"></div>
   </main>
 
@@ -131,5 +131,27 @@
 
   <script src="characters.js"></script>
   <script src="app.js"></script>
+  <script>
+    const themeBtn = document.getElementById("theme-btn");
+
+    if (localStorage.getItem("theme-mode") === "dark") {
+      document.body.classList.add("dark-mode");
+    }
+
+    function updateIndexThemeIcon() {
+      const dark = document.body.classList.contains("dark-mode");
+      themeBtn.textContent = dark ? "☀" : "☾";
+      themeBtn.title = dark ? "Switch to light mode" : "Switch to dark mode";
+      themeBtn.setAttribute("aria-label", themeBtn.title);
+    }
+
+    updateIndexThemeIcon();
+    themeBtn.addEventListener("click", () => {
+      const nextDark = !document.body.classList.contains("dark-mode");
+      document.body.classList.toggle("dark-mode", nextDark);
+      localStorage.setItem("theme-mode", nextDark ? "dark" : "light");
+      updateIndexThemeIcon();
+    });
+  </script>
 </body>
 </html>

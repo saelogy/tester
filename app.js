@@ -474,7 +474,6 @@ backBtn.addEventListener("click", () => {
 window.history.pushState({}, "", "index.html");
 showDirectory();
 });
-themeBtn.addEventListener("click", () => document.body.classList.toggle("dark-mode"));
 function handleRoute() {
 const id = new URLSearchParams(window.location.search).get("id");
 id ? requestCharacter(id) : showDirectory();
