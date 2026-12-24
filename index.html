@@ -3,34 +3,37 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Character Archive</title>
+  <title>tea party .☘ ݁˖ — member lores</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <header class="topbar">
     <div class="topbar-inner">
-      <a href="index.html" class="brand" id="home-link">✦ OC Archive</a>
+      <div class="brand-group">
+        <a href="index.html" class="brand" id="home-link">tea party .☘ ݁˖</a>
+        <span class="brand-sub">where there's tea party, there's hope ... member lores</span>
+      </div>
       <div class="topbar-controls">
-        <a href="generator.html" class="btn-small btn-accent">+ Add Character</a>
-        <button id="theme-btn" class="btn-small">☀ / ☾</button>
+        <a href="generator.html" class="btn-small btn-accent">+ add character</a>
+        <button id="theme-btn" class="btn-small" title="Toggle Cream / Espresso Theme">☀ / ☾</button>
       </div>
     </div>
   </header>
 
   <main id="directory-view" class="directory-container">
     <div class="directory-header">
-      <h1>Character Directory</h1>
-      <p>Select a character to view their lore, custom tabs, and theme music.</p>
+      <h1>member lores & characters</h1>
+      <p>select a character card below to read their story, custom tabs, and theme music ♪</p>
     </div>
 
     <div class="filter-bar">
-      <input type="text" id="search-input" placeholder="Search by name, alias, or keyword..." aria-label="Search characters">
+      <input type="text" id="search-input" placeholder="search by name, alias, or keyword..." aria-label="Search characters">
       <select id="creator-filter" aria-label="Filter by Creator">
-        <option value="all">All Creators</option>
+        <option value="all">all writers</option>
       </select>
       <select id="tag-filter" aria-label="Filter by Tag">
-        <option value="all">All Tags</option>
+        <option value="all">all tags</option>
       </select>
     </div>
 
@@ -39,7 +42,7 @@
 
   <div id="profile-view" class="container hidden">
     <aside>
-      <button id="back-btn" class="btn-back">← Back to Directory</button>
+      <button id="back-btn" class="btn-back">← back to member lores</button>
 
       <div class="card">
         <div class="avatar-box">
@@ -56,7 +59,7 @@
 
       <div class="card">
         <div class="card-header">
-          Color Palette <span id="copy-notice">Click to copy</span>
+          color palette <span id="copy-notice">click to copy</span>
         </div>
         <div class="card-body">
           <div class="palette" id="char-palette"></div>
@@ -73,12 +76,12 @@
   <div id="cw-modal" class="cw-overlay hidden">
     <div class="cw-box">
       <div class="cw-icon">⚠</div>
-      <h2>Content Warning</h2>
+      <h2>content warning</h2>
       <p id="cw-message">This character profile contains sensitive themes.</p>
       <div id="cw-tags" class="cw-tags"></div>
       <div class="cw-actions">
-        <button id="cw-cancel" class="btn-small">Return to Directory</button>
-        <button id="cw-proceed" class="btn-small btn-accent">I Understand, View Profile</button>
+        <button id="cw-cancel" class="btn-small">return to directory</button>
+        <button id="cw-proceed" class="btn-small btn-accent">i understand, view profile</button>
       </div>
     </div>
   </div>
@@ -100,7 +103,7 @@
     <audio id="bg-audio" loop></audio>
     <button id="audio-toggle" class="audio-btn">▶</button>
     <div class="audio-info">
-      <span class="audio-label">Theme Song</span>
+      <span class="audio-label">theme song</span>
       <span id="audio-title" class="audio-title">Track Name</span>
     </div>
     <input type="range" id="audio-volume" min="0" max="1" step="0.05" value="0.35" aria-label="Volume">

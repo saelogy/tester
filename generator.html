@@ -3,43 +3,46 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Character Code Generator | OC Archive</title>
+  <title>tea party .☘ ݁˖ — character generator</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <header class="topbar">
     <div class="topbar-inner">
-      <a href="index.html" class="brand">✦ OC Archive</a>
+      <div class="brand-group">
+        <a href="index.html" class="brand">tea party .☘ ݁˖</a>
+        <span class="brand-sub">character template generator</span>
+      </div>
       <div class="topbar-controls">
-        <a href="index.html" class="btn-small">← Back to Archive</a>
+        <a href="index.html" class="btn-small">← back to archive</a>
       </div>
     </div>
   </header>
 
   <main class="directory-container">
     <div class="directory-header">
-      <h1>Character Template Generator</h1>
-      <p>Fill out your character's details below and copy-paste the output into <code>characters.js</code>.</p>
+      <h1>character template generator</h1>
+      <p>fill out your character's details below and copy-paste the generated snippet into <code>characters.js</code> ✎</p>
     </div>
 
     <div class="gen-layout">
       <div class="gen-form">
         <div class="card">
-          <div class="card-header">1. Basic Identity, Tags & Theme</div>
+          <div class="card-header">1. basic identity, tags & theme</div>
           <div class="card-body form-grid">
             <label>Character Name *<input type="text" id="g-name" placeholder="e.g. Solveir"></label>
-            <label>Creator Name *<input type="text" id="g-creator" placeholder="e.g. Your Name"></label>
-            <label>Accent Color<input type="color" id="g-accent" value="#7c68ee" style="height:38px; padding:2px;"></label>
+            <label>Writer / Creator Name *<input type="text" id="g-creator" placeholder="e.g. Sae"></label>
+            <label>Accent Color<input type="color" id="g-accent" value="#7d9b76" style="height:38px; padding:2px;"></label>
             <label>Avatar Image URL *<input type="text" id="g-avatar" placeholder="images/solveir.png"></label>
-            <label class="full-span">Search Tags (comma-separated)<input type="text" id="g-tags" placeholder="Fantasy, Mage, Noble"></label>
+            <label class="full-span">Search Tags (comma-separated)<input type="text" id="g-tags" placeholder="FFXIV, Warrior of Light, Mage"></label>
             <label class="full-span">Directory Tagline<input type="text" id="g-tagline" placeholder="Short 1-line summary shown on directory card"></label>
             <label class="full-span">Profile Quote<input type="text" id="g-quote" placeholder="A memorable character quote"></label>
           </div>
         </div>
 
         <div class="card">
-          <div class="card-header">2. Content Warning (Optional)</div>
+          <div class="card-header">2. content warning (optional)</div>
           <div class="card-body form-grid">
             <label class="full-span">Warning Tags (leave blank for none)<input type="text" id="g-cw-tags" placeholder="e.g. Violence, Betrayal, Heavy Spoilers"></label>
             <label class="full-span">Warning Description<input type="text" id="g-cw-msg" placeholder="This profile contains sensitive themes..."></label>
@@ -47,28 +50,28 @@
         </div>
 
         <div class="card">
-          <div class="card-header">3. Theme Audio & Color Palette</div>
+          <div class="card-header">3. theme audio & color palette</div>
           <div class="card-body form-grid">
             <label>Song Title<input type="text" id="g-audio-title" placeholder="e.g. Glasswing Nocturne"></label>
             <label>Audio File Path / MP3 URL<input type="text" id="g-audio-src" placeholder="audio/theme.mp3"></label>
             <label class="full-span">Hex Color Palette (comma-separated)
-              <input type="text" id="g-palette" value="#141519, #7c68ee, #e4e6eb, #89b4fa, #313244">
+              <input type="text" id="g-palette" value="#faf6f0, #7d9b76, #594a42, #dcd3c6, #c96b6b">
             </label>
           </div>
         </div>
 
         <div class="card">
           <div class="card-header">
-            4. Sidebar Info Fields
-            <button type="button" class="btn-small" id="btn-add-meta">+ Add Field</button>
+            4. sidebar info fields
+            <button type="button" class="btn-small" id="btn-add-meta">+ add field</button>
           </div>
           <div class="card-body" id="meta-rows"></div>
         </div>
 
         <div class="card">
           <div class="card-header">
-            5. Custom Lore Tabs & Sections
-            <button type="button" class="btn-small btn-accent" id="btn-add-tab">+ Add Tab</button>
+            5. custom lore tabs & sections
+            <button type="button" class="btn-small btn-accent" id="btn-add-tab">+ add tab</button>
           </div>
           <div class="card-body" id="tabs-builder"></div>
         </div>
@@ -77,8 +80,8 @@
       <div class="gen-output">
         <div class="card" style="position: sticky; top: 20px;">
           <div class="card-header">
-            Generated Code
-            <button type="button" class="btn-small btn-accent" id="copy-code-btn">Copy Code</button>
+            generated code
+            <button type="button" class="btn-small btn-accent" id="copy-code-btn">copy code</button>
           </div>
           <div class="card-body">
             <textarea id="code-output" readonly rows="26"></textarea>
