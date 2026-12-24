@@ -131,27 +131,5 @@
 
   <script src="characters.js"></script>
   <script src="app.js"></script>
-  <script>
-    const themeBtn = document.getElementById("theme-btn");
-
-    if (localStorage.getItem("theme-mode") === "dark") {
-      document.body.classList.add("dark-mode");
-    }
-
-    function updateIndexThemeIcon() {
-      const dark = document.body.classList.contains("dark-mode");
-      themeBtn.textContent = dark ? "☀" : "☾";
-      themeBtn.title = dark ? "Switch to light mode" : "Switch to dark mode";
-      themeBtn.setAttribute("aria-label", themeBtn.title);
-    }
-
-    updateIndexThemeIcon();
-    themeBtn.addEventListener("click", () => {
-      const nextDark = !document.body.classList.contains("dark-mode");
-      document.body.classList.toggle("dark-mode", nextDark);
-      localStorage.setItem("theme-mode", nextDark ? "dark" : "light");
-      updateIndexThemeIcon();
-    });
-  </script>
 </body>
 </html>

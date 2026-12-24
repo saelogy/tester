@@ -35,6 +35,27 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const headerDirectoryTools = document.getElementById("header-directory-tools");
 
+  // THEME SWITCHER
+  const savedTheme = localStorage.getItem("theme-mode");
+  document.body.classList.toggle("dark-mode", savedTheme === "dark");
+  document.documentElement.classList.toggle("dark-mode", savedTheme === "dark");
+
+  function updateThemeIcon() {
+    const isDark = document.body.classList.contains("dark-mode");
+    themeBtn.textContent = isDark ? "☀" : "☾";
+    themeBtn.title = isDark ? "Switch to light mode" : "Switch to dark mode";
+    themeBtn.setAttribute("aria-label", themeBtn.title);
+  }
+
+  updateThemeIcon();
+  themeBtn.addEventListener("click", () => {
+    const isDark = !document.body.classList.contains("dark-mode");
+    document.body.classList.toggle("dark-mode", isDark);
+    document.documentElement.classList.toggle("dark-mode", isDark);
+    localStorage.setItem("theme-mode", isDark ? "dark" : "light");
+    updateThemeIcon();
+  });
+
   // 1. POPULATE CREATOR & TAG CHIPS
   const creators = [...new Set(CHARACTERS.map(c => c.creator))];
   creators.forEach(creator => {
