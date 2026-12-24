@@ -60,7 +60,7 @@
         <div class="card">
           <div class="card-header">
             4. Sidebar Info Fields
-            <button type="button" class="btn-small" onclick="addMetaRow()">+ Add Field</button>
+            <button type="button" class="btn-small" id="btn-add-meta">+ Add Field</button>
           </div>
           <div class="card-body" id="meta-rows"></div>
         </div>
@@ -68,7 +68,7 @@
         <div class="card">
           <div class="card-header">
             5. Custom Lore Tabs & Sections
-            <button type="button" class="btn-small btn-accent" onclick="addTabBuilder()">+ Add Tab</button>
+            <button type="button" class="btn-small btn-accent" id="btn-add-tab">+ Add Tab</button>
           </div>
           <div class="card-body" id="tabs-builder"></div>
         </div>
@@ -88,161 +88,6 @@
     </div>
   </main>
 
-  <script>
-    const metaContainer = document.getElementById("meta-rows");
-    const tabsContainer = document.getElementById("tabs-builder");
-    const outputBox = document.getElementById("code-output");
-
-    function addMetaRow(key = "", val = "") {
-      const row = document.createElement("div");
-      row.className = "inline-row";
-      row.innerHTML = `
-        <input type="text" class="meta-k" placeholder="Label (e.g. Age)" value="${key}" oninput="generateCode()" style="flex:1;">
-        <input type="text" class="meta-v" placeholder="Value (e.g. 24)" value="${val}" oninput="generateCode()" style="flex:1;">
-        <button type="button" class="btn-del" onclick="this.parentElement.remove(); generateCode();">✕</button>
-      `;
-      metaContainer.appendChild(row);
-      generateCode();
-    }
-
-    function addTabBuilder(title = "Overview") {
-      const tabBox = document.createElement("div");
-      tabBox.className = "builder-box";
-      tabBox.innerHTML = `
-        <div class="inline-row" style="margin-bottom:10px;">
-          <input type="text" class="tab-title-in" placeholder="Tab Name" value="${title}" oninput="generateCode()" style="flex:1;">
-          <button type="button" class="btn-small" onclick="addSectionBuilder(this, 'text')">+ Text</button>
-          <button type="button" class="btn-small" onclick="addSectionBuilder(this, 'list')">+ List</button>
-          <button type="button" class="btn-small" onclick="addSectionBuilder(this, 'stats')">+ Stats</button>
-          <button type="button" class="btn-small" onclick="addSectionBuilder(this, 'relationships')">+ Links</button>
-          <button type="button" class="btn-small" onclick="addSectionBuilder(this, 'gallery')">+ Gallery</button>
-          <button type="button" class="btn-del" onclick="this.closest('.builder-box').remove(); generateCode();">✕</button>
-        </div>
-        <div class="sec-list"></div>
-      `;
-      tabsContainer.appendChild(tabBox);
-      return tabBox;
-    }
-
-    function addSectionBuilder(btn, type) {
-      const secList = btn.closest(".builder-box").querySelector(".sec-list");
-      const sec = document.createElement("div");
-      sec.className = "sec-item";
-      sec.dataset.type = type;
-
-      let placeholder = "Write paragraph text here...";
-      if (type === "list") placeholder = "One bullet point per line...";
-      if (type === "stats") placeholder = "Format: Stat Name : 85 (one per line)";
-      if (type === "relationships") placeholder = "Format: Name | Role Tag | linked-character-id (optional) | Avatar URL | Description";
-      if (type === "gallery") placeholder = "Format: imageURL | Artist Credit | Optional Caption (one per line)";
-
-      sec.innerHTML = `
-        <div class="inline-row" style="margin-bottom:6px;">
-          <span class="badge-type">${type.toUpperCase()}</span>
-          <input type="text" class="sec-heading" placeholder="Section Heading" oninput="generateCode()" style="flex:1;">
-          <input type="text" class="sec-spoiler" placeholder="Optional Spoiler Warning..." oninput="generateCode()" style="flex:1;">
-          <button type="button" class="btn-del" onclick="this.closest('.sec-item').remove(); generateCode();">✕</button>
-        </div>
-        <textarea class="sec-body" rows="3" placeholder="${placeholder}" oninput="generateCode()"></textarea>
-      `;
-      secList.appendChild(sec);
-      generateCode();
-    }
-
-    function slugify(str) {
-      return str.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-") || "character-id";
-    }
-
-    function generateCode() {
-      const name = document.getElementById("g-name").value.trim() || "Character Name";
-      const meta = {};
-      document.querySelectorAll("#meta-rows .inline-row").forEach(r => {
-        const k = r.querySelector(".meta-k").value.trim();
-        const v = r.querySelector(".meta-v").value.trim();
-        if (k) meta[k] = v;
-      });
-
-      const cwTagsRaw = document.getElementById("g-cw-tags").value.trim();
-      const cwMsgRaw = document.getElementById("g-cw-msg").value.trim();
-      const contentWarning = (cwTagsRaw || cwMsgRaw) ? {
-        message: cwMsgRaw || "This profile contains sensitive content.",
-        warnings: cwTagsRaw.split(",").map(s => s.trim()).filter(Boolean)
-      } : undefined;
-
-      const tabs = [];
-      document.querySelectorAll("#tabs-builder .builder-box").forEach((tb, idx) => {
-        const tTitle = tb.querySelector(".tab-title-in").value.trim() || `Tab ${idx + 1}`;
-        const sections = [];
-
-        tb.querySelectorAll(".sec-item").forEach(si => {
-          const type = si.dataset.type;
-          const heading = si.querySelector(".sec-heading").value.trim() || "Section";
-          const spoiler = si.querySelector(".sec-spoiler").value.trim() || undefined;
-          const raw = si.querySelector(".sec-body").value.trim();
-
-          if (type === "text") {
-            sections.push({ type, heading, ...(spoiler && { spoiler }), content: raw });
-          } else if (type === "list") {
-            sections.push({ type, heading, ...(spoiler && { spoiler }), items: raw.split("\n").map(s => s.trim()).filter(Boolean) });
-          } else if (type === "stats") {
-            const items = raw.split("\n").filter(Boolean).map(line => {
-              const [label, val] = line.split(":");
-              return { label: (label || "Stat").trim(), value: parseInt(val) || 50 };
-            });
-            sections.push({ type, heading, ...(spoiler && { spoiler }), items });
-          } else if (type === "relationships") {
-            const items = raw.split("\n").filter(Boolean).map(line => {
-              const [rName, tag, linkId, avatar, description] = line.split("|").map(s => s.trim());
-              return {
-                ...(linkId && { linkId: slugify(linkId) }),
-                name: rName || "Character",
-                tag: tag || "Connection",
-                avatar: avatar || "https://placehold.co/150x150",
-description: description || ""
-};
-});
-sections.push({ type, heading, ...(spoiler && { spoiler }), items });
-} else if (type === "gallery") {
-const images = raw.split("\n").filter(Boolean).map(line => {
-const [src, credit, caption] = line.split("|").map(s => s.trim());
-return { src: src || "", credit: credit || "Unknown Artist", caption: caption || "" };
-});
-sections.push({ type, heading, ...(spoiler && { spoiler }), images });
-}
-});
-tabs.push({ tabId: slugify(tTitle), tabTitle: tTitle, sections });
-});
-const charObj = {
-id: slugify(name),
-name,
-creator: document.getElementById("g-creator").value.trim() || "Creator",
-accentColor: document.getElementById("g-accent").value,
-avatar: document.getElementById("g-avatar").value.trim() || "placehold.co",
-tagline: document.getElementById("g-tagline").value.trim(),
-quote: document.getElementById("g-quote").value.trim(),
-tags: document.getElementById("g-tags").value.split(",").map(s => s.trim()).filter(Boolean),
-...(contentWarning && { contentWarning }),
-audio: {
-title: document.getElementById("g-audio-title").value.trim(),
-src: document.getElementById("g-audio-src").value.trim()
-},
-meta,
-palette: document.getElementById("g-palette").value.split(",").map(s => s.trim()).filter(Boolean),
-tabs
-};
-outputBox.value = JSON.stringify(charObj, null, 2) + ",";
-}
-document.querySelectorAll("input").forEach(el => el.addEventListener("input", generateCode));
-document.getElementById("copy-code-btn").addEventListener("click", () => {
-outputBox.select();
-navigator.clipboard.writeText(outputBox.value);
-const btn = document.getElementById("copy-code-btn");
-btn.textContent = "Copied!";
-setTimeout(() => (btn.textContent = "Copy Code"), 1500);
-});
-addMetaRow("Full Name", "");
-addMetaRow("Age", "");
-addMetaRow("Pronouns", "");
-const firstTab = addTabBuilder("Overview");
-addSectionBuilder(firstTab
-.querySelector("button"), "text");
+  <script src="generator.js"></script>
+</body>
+</html>

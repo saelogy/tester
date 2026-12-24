@@ -253,7 +253,7 @@ document.addEventListener("DOMContentLoaded", () => {
         contentWrapper.appendChild(relCard);
       });
     } else if (sec.type === "gallery") {
-      const normalizedImages = (sec.images || []).map(img =>
+const normalizedImages = (sec.images || []).map(img =>
 typeof img === "string" ? { src: img, credit: "", caption: "" } : img
 );
 const grid = document.createElement("div");
