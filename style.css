@@ -1,16 +1,34 @@
 @import url('https://googleapis.com');
 @import url('https://fonts.googleapis.com/css2?family=Kosugi+Maru&display=swap');
 
+@font-face {
+  font-family: '04b';
+  src: url('https://itinerae.shop/fonts/04b03.ttf') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'W95FA';
+  src: url('https://itinerae.shop/fonts/w95f.woff') format('woff');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'spirit';
+  src: url('https://itinerae.shop/fonts/spirit.ttf') format('truetype');
+  font-display: swap;
+}
+
 :root {
-  --bg-body: #faf6f0;
-  --bg-grid: rgba(143, 168, 137, 0.14);
-  --bg-card: #fffdf9;
-  --bg-card-alt: #f2f5ee;
+  --bg-body: #f8f8ef;
+  --bg-grid: rgba(143, 168, 137, 0.16);
+  --bg-card: #fffef9;
+  --bg-card-alt: #edf1e8;
   --accent: #7d9b76;
   --accent-soft: rgba(125, 155, 118, 0.16);
   --text-main: #594a42;
   --text-muted: #8c7b70;
-  --border: #dcd3c6;
+  --border: #d5dfd0;
   --border-dashed: #c7d1bf;
   --danger: #c96b6b;
   --shadow: 0 3px 12px rgba(89, 74, 66, 0.06);
@@ -414,8 +432,7 @@ select, .btn-small, .btn-back {
 }
 
 .filter-rule select {
-  border-radius: 10px;
-  border: 2px solid #91afff;
+  border: 2px solid var(--accent);
   background: var(--bg-card);
   color: var(--text-main);
   padding: 7px 12px;
@@ -478,21 +495,21 @@ select, .btn-small, .btn-back {
 }
 
 .filter-chip.selected {
-  border-color: #91afff;
-  background: rgba(145, 175, 255, 0.18);
-  box-shadow: 0 0 0 3px rgba(145, 175, 255, 0.12);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 .filter-chip.selected::before {
-  border-color: #91afff;
-  background: #91afff;
+  border-color: var(--accent);
+  background: var(--accent);
   box-shadow: inset 0 0 0 3px var(--bg-card);
 }
 
 .filter-toggle:focus-visible,
 .filter-chip:focus-visible,
 .filter-rule select:focus-visible {
-  outline: 2px solid #91afff;
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
@@ -650,7 +667,7 @@ select, .btn-small, .btn-back {
   font-weight: 700;
   text-transform: lowercase;
   letter-spacing: 0.5px;
-  font-size: 0.9rem;
+  font-size: 12px;
   color: var(--accent);
   border-bottom: 1px dashed var(--border-dashed);
   display: flex;
@@ -1241,4 +1258,92 @@ cursor: pointer;
   .directory-header {
     border-width: 5px;
   }
+}
+
+/* ================= COMPACT CONTENT TYPOGRAPHY ================= */
+body {
+  font-size: 12px;
+}
+
+.directory-container,
+.container,
+directory-container *,
+container * {
+  font-size: 12px;
+}
+
+.directory-container h1,
+.container h1 {
+  font-size: 16px;
+}
+
+.directory-container h3,
+.container h3,
+.container h4 {
+  font-size: 14px;
+}
+
+.directory-container h2,
+.container h2 {
+  font-size: 16px;
+}
+
+.directory-container p,
+.container p,
+directory-container td,
+container td,
+directory-container input,
+directory-container textarea,
+directory-container select,
+container input,
+container textarea,
+container select,
+.gen-layout,
+.gen-layout * {
+  font-size: 12px;
+}
+
+.directory-container .dir-creator,
+.directory-container .tag-pill,
+.directory-container .dir-cw-badge,
+.directory-container .filter-chip,
+.directory-container .filter-toggle,
+.directory-container .filter-label,
+.container .creator-badge,
+.container .tag-pill,
+.container .tab-btn,
+.container .rel-tag,
+.card-header,
+.audio-widget,
+.audio-widget * {
+  font-size: 8px;
+}
+
+.btn-small,
+.btn-back,
+.btn-del,
+.spoiler-reveal-btn,
+.cw-actions .btn-small,
+.filter-rule,
+.filter-rule select,
+label,
+.badge-type,
+.lb-caption-box,
+.gallery-credit-tag {
+  font-size: 8px;
+}
+
+.gen-layout h1,
+.gen-layout h2 {
+  font-size: 14px;
+}
+
+.gen-layout .card-header,
+.gen-layout .badge-type,
+.gen-layout .btn-small,
+.gen-layout .btn-del,
+.gen-layout label,
+.gen-layout code,
+textarea#code-output {
+  font-size: 8px;
 }

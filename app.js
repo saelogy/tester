@@ -101,7 +101,7 @@ document.addEventListener("DOMContentLoaded", () => {
     filtered.forEach(char => {
       const card = document.createElement("div");
       card.className = "dir-card";
-      card.style.setProperty("--char-accent", char.accentColor || "#7c68ee");
+      card.style.setProperty("--char-accent", char.accentColor || "#7d9b76");
 
       const tagsHTML = (char.tags || []).map(t => `<span class="tag-pill">#${t}</span>`).join("");
       const cwBadge = char.contentWarning ? `<span class="dir-cw-badge">⚠ CW</span>` : "";
@@ -176,7 +176,12 @@ document.addEventListener("DOMContentLoaded", () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
     document.title = `${char.name} | OC Archive`;
 
-    document.documentElement.style.setProperty("--accent", char.accentColor || "#7c68ee");
+    const characterAccent = char.accentColor || "#7d9b76";
+    document.documentElement.style.setProperty("--accent", characterAccent);
+    document.documentElement.style.setProperty("--accent-soft", `color-mix(in srgb, ${characterAccent} 16%, transparent)`);
+    document.documentElement.style.setProperty("--char-accent", characterAccent);
+    profileView.style.setProperty("--accent", characterAccent);
+    profileView.style.setProperty("--char-accent", characterAccent);
 
     document.getElementById("char-avatar").src = char.avatar;
     document.getElementById("char-name").textContent = char.name;
@@ -402,7 +407,12 @@ audioWidget.classList.add("hidden");
 profileView.classList.add("hidden");
 directoryView.classList.remove("hidden");
 document.title = "Character Archive";
-document.documentElement.style.setProperty("--accent", "#7c68ee");
+document.documentElement.style.setProperty("--accent", "#7d9b76");
+document.documentElement.style.setProperty("--accent-soft", "rgba(125, 155, 118, 0.16)");
+document.documentElement.style.removeProperty("--char-accent");
+profileView.style.removeProperty("--accent");
+profileView.style.removeProperty("--accent-soft");
+profileView.style.removeProperty("--char-accent");
 }
 backBtn.addEventListener("click", () => {
 window.history.pushState({}, "", "index.html");
