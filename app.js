@@ -8,6 +8,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const filterToggle = document.getElementById("filter-toggle");
   const filterPanel = document.getElementById("filter-panel");
   const tagMatchMode = document.getElementById("tag-match-mode");
+  const selectAllFilterValues = document.getElementById("select-all-filter-values");
+  const clearFilters = document.getElementById("clear-filters");
   const backBtn = document.getElementById("back-btn");
   const themeBtn = document.getElementById("theme-btn");
 
@@ -30,6 +32,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const lbCredit = document.getElementById("lb-credit");
   let currentGallery = [];
   let currentGalleryIndex = 0;
+
+  const headerDirectoryTools = document.getElementById("header-directory-tools");
 
   // 1. POPULATE CREATOR & TAG CHIPS
   const creators = [...new Set(CHARACTERS.map(c => c.creator))];
@@ -122,18 +126,67 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function updateFilter() {
+    syncSelectAllState();
     renderDirectory();
   }
 
-  filterToggle.addEventListener("click", () => {
+  function closeFilterMenu() {
+    filterPanel.classList.add("hidden");
+    filterToggle.setAttribute("aria-expanded", "false");
+    filterToggle.classList.remove("open");
+  }
+
+  function syncSelectAllState() {
+    if (!selectAllFilterValues) return;
+    const chips = [...document.querySelectorAll("#creator-filter .filter-chip, #tag-filter .filter-chip")];
+    const selectedCount = chips.filter(chip => chip.classList.contains("selected")).length;
+    selectAllFilterValues.checked = chips.length > 0 && selectedCount === chips.length;
+  }
+
+  filterToggle.addEventListener("click", (event) => {
+    event.stopPropagation();
     const opening = filterPanel.classList.contains("hidden");
     filterPanel.classList.toggle("hidden");
     filterToggle.setAttribute("aria-expanded", String(opening));
     filterToggle.classList.toggle("open", opening);
+    if (opening) {
+      document.getElementById("search-input").focus();
+      syncSelectAllState();
+    }
   });
 
-  searchInput.addEventListener("input", renderDirectory);
-  tagMatchMode.addEventListener("change", updateFilter);
+  if (selectAllFilterValues) {
+    selectAllFilterValues.addEventListener("change", () => {
+      if (selectAllFilterValues.checked) tagMatchMode.value = "any";
+      document.querySelectorAll("#creator-filter .filter-chip, #tag-filter .filter-chip").forEach(chip => {
+        chip.classList.toggle("selected", selectAllFilterValues.checked);
+        chip.setAttribute("aria-pressed", String(selectAllFilterValues.checked));
+      });
+      updateFilter();
+    });
+  }
+
+  if (clearFilters) {
+    clearFilters.addEventListener("click", () => {
+      document.querySelectorAll("#creator-filter .filter-chip, #tag-filter .filter-chip").forEach(chip => {
+        chip.classList.remove("selected");
+        chip.setAttribute("aria-pressed", "false");
+      });
+      document.getElementById("search-input").value = "";
+      tagMatchMode.value = "all";
+      syncSelectAllState();
+      updateFilter();
+      document.getElementById("search-input").focus();
+    });
+  }
+
+  document.addEventListener("click", (event) => {
+    if (!headerDirectoryTools.contains(event.target)) closeFilterMenu();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeFilterMenu();
+  });
 
   // 3. CONTENT WARNING CHECK & NAVIGATION
   function navigateToCharacter(charId) {
@@ -214,6 +267,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     renderTabsAndSections(char.tabs || []);
     setupAudio(char.audio);
+
+    if (headerDirectoryTools) headerDirectoryTools.classList.add("hidden");
   }
 
   // 5. BUILD DYNAMIC TABS, SPOILERS & CLICKABLE RELATIONSHIPS
@@ -413,6 +468,7 @@ document.documentElement.style.removeProperty("--char-accent");
 profileView.style.removeProperty("--accent");
 profileView.style.removeProperty("--accent-soft");
 profileView.style.removeProperty("--char-accent");
+if (headerDirectoryTools) headerDirectoryTools.classList.remove("hidden");
 }
 backBtn.addEventListener("click", () => {
 window.history.pushState({}, "", "index.html");
@@ -426,4 +482,6 @@ id ? requestCharacter(id) : showDirectory();
 window.addEventListener("popstate", handleRoute);
 renderDirectory();
 handleRoute();
+searchInput.addEventListener("input", renderDirectory);
+tagMatchMode.addEventListener("change", updateFilter);
 });

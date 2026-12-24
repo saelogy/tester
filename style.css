@@ -865,7 +865,7 @@ font-size: 0.8rem;
 cursor: pointer;
 }
 .inline-spoiler {
-background: var(--border);
+background: #dddddd;
 color: transparent;
 border-radius: 6px;
 padding: 1px 6px;
@@ -1230,10 +1230,13 @@ cursor: pointer;
 /* ================= TUMBLR BORDER IMAGE FRAME ================= */
 .topbar-inner,
 .directory-header,
-.dir-card {
-  position: relative;
-  overflow: visible;
-  border: 7px solid transparent;
+.dir-card,
+.card,
+.cw-box,
+.spoiler-shield,
+.builder-box,
+.sec-item {
+  border-width: 5px;
   border-image: url("https://itinerae.shop/borders/borderi2.png") 7 / 7px / 0 round;
   border-radius: 0 !important;
   background-clip: padding-box;
@@ -1368,9 +1371,9 @@ textarea#code-output {
 
 .profile-view .spoiler-reveal-btn,
 #profile-view .spoiler-reveal-btn {
-  background: var(--accent);
-  border: 1px solid var(--accent);
-  color: var(--bg-card);
+  background: var(--accent-soft);
+  border: 1px dashed var(--accent);
+  color: var(--accent);
 }
 
 .profile-view .spoiler-reveal-btn:hover,
@@ -1413,4 +1416,137 @@ textarea#code-output {
   height: 18px;
   fill: white;
   flex-shrink: 0;
+}
+
+#profile-view .spoiler-shield {
+  border: 1px dashed color-mix(in srgb, var(--accent) 55%, var(--border));
+  background: color-mix(in srgb, var(--accent-soft) 45%, var(--bg-card));
+}
+
+.header-directory-tools {
+  position: absolute;
+  right: 24px;
+  bottom: 18px;
+  z-index: 20;
+}
+
+.header-directory-tools .filter-toggle {
+  min-width: 118px;
+  min-height: 30px;
+  margin: 0;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+}
+
+.header-directory-tools .filter-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 360px;
+  max-height: 520px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  box-shadow: 5px 5px 0 rgba(89, 74, 66, 0.14);
+  padding: 12px;
+}
+
+.header-directory-tools .filter-menu > input[type="text"] {
+  width: 100%;
+  height: 38px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  padding: 8px 10px;
+  margin-bottom: 9px;
+}
+
+.filter-menu-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 2px 8px;
+  border-bottom: 1px dashed var(--border-dashed);
+}
+
+.select-all-label {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 7px;
+  color: var(--text-main);
+  font-size: 10px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.select-all-label input {
+  width: 14px;
+  height: 14px;
+  accent-color: var(--accent);
+}
+
+.filter-clear-btn {
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 9px;
+  padding: 3px 7px;
+  cursor: pointer;
+}
+
+.header-directory-tools .filter-rule {
+  justify-content: flex-start;
+  margin: 10px 0 8px;
+  font-size: 10px;
+}
+
+.header-directory-tools .filter-rule select {
+  min-height: 28px;
+  padding: 4px 8px;
+  font-size: 9px;
+  box-shadow: none;
+}
+
+.header-directory-tools .filter-section {
+  grid-template-columns: 58px 1fr;
+  margin-top: 7px;
+}
+
+.header-directory-tools .filter-chips {
+  max-height: 170px;
+  overflow-y: auto;
+  align-content: flex-start;
+}
+
+.header-directory-tools .filter-chip {
+  min-height: 28px;
+  width: fit-content;
+  border-radius: 0;
+  padding: 4px 8px;
+  font-size: 9px;
+}
+
+.header-directory-tools .filter-chip::before {
+  width: 11px;
+  height: 11px;
+  border-radius: 0;
+  margin-right: 6px;
+}
+
+@media (max-width: 680px) {
+  .header-directory-tools {
+    position: static;
+    width: 100%;
+    margin: 8px 0 0;
+  }
+
+  .header-directory-tools .filter-toggle {
+    margin-left: auto;
+  }
+
+  .header-directory-tools .filter-menu {
+    right: 0;
+    width: min(360px, calc(100vw - 44px));
+  }
 }

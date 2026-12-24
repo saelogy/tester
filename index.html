@@ -18,36 +18,45 @@
         <a href="generator.html" class="btn-small btn-accent">+ add character</a>
         <button id="theme-btn" class="btn-small" title="Toggle Cream / Espresso Theme">☀ / ☾</button>
       </div>
+
+      <div id="header-directory-tools" class="header-directory-tools">
+        <button type="button" id="filter-toggle" class="filter-toggle" aria-expanded="false" aria-controls="filter-panel">
+          <span>search & filter</span><b aria-hidden="true">⌄</b>
+        </button>
+
+        <div id="filter-panel" class="filter-panel filter-menu hidden">
+          <input type="text" id="search-input" placeholder="Search characters" aria-label="Search characters">
+
+          <div class="filter-menu-actions">
+            <label class="select-all-label">
+              <input type="checkbox" id="select-all-filter-values">
+              <span>Select all</span>
+            </label>
+            <button type="button" id="clear-filters" class="filter-clear-btn">Clear</button>
+          </div>
+
+          <div class="filter-rule">
+            <span>Match</span>
+            <select id="tag-match-mode" aria-label="Match selected tags">
+              <option value="all">all tags</option>
+              <option value="any">any tag</option>
+            </select>
+          </div>
+
+          <div class="filter-section">
+            <span class="filter-label">writers</span>
+            <div id="creator-filter" class="filter-chips" role="group" aria-label="Filter by Creator"></div>
+          </div>
+          <div class="filter-section">
+            <span class="filter-label">tags</span>
+            <div id="tag-filter" class="filter-chips" role="group" aria-label="Filter by Tag"></div>
+          </div>
+        </div>
+      </div>
     </div>
   </header>
 
   <main id="directory-view" class="directory-container">
-    <div class="filter-bar">
-      <button type="button" id="filter-toggle" class="filter-toggle" aria-expanded="false" aria-controls="filter-panel">
-        <span>filters</span><b aria-hidden="true">⌄</b>
-      </button>
-      <input type="text" id="search-input" placeholder="Search characters" aria-label="Search characters">
-    </div>
-
-    <div id="filter-panel" class="filter-panel hidden">
-      <div class="filter-rule">
-        <span>Filter characters tagged with</span>
-        <select id="tag-match-mode" aria-label="Match selected tags">
-          <option value="all">all</option>
-          <option value="any">any</option>
-        </select>
-        <span>of these tags:</span>
-      </div>
-      <div class="filter-section">
-        <span class="filter-label">writers</span>
-        <div id="creator-filter" class="filter-chips" role="group" aria-label="Filter by Creator"></div>
-      </div>
-      <div class="filter-section">
-        <span class="filter-label">tags</span>
-        <div id="tag-filter" class="filter-chips" role="group" aria-label="Filter by Tag"></div>
-      </div>
-    </div>
-
     <div id="character-grid" class="character-grid"></div>
   </main>
 
